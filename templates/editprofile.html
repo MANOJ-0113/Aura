@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        .edit-profile-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #555;
+            display: block;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .form-actions button {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="edit-profile-container">
+        <h2>Edit Profile</h2>
+        <form id="editProfileForm">
+            <!-- Profile Picture Upload -->
+            <div class="form-group">
+                <label for="profilePicInput">Profile Picture:</label>
+                <input type="file" id="profilePicInput" accept="image/*">
+            </div>
+
+            <!-- User Details -->
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address:</label>
+                <input type="text" id="address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="birthday">Birthday:</label>
+                <input type="date" id="birthday" required>
+            </div>
+
+            <div class="form-group">
+                <label for="occupation">Occupation:</label>
+                <input type="text" id="occupation" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Save Changes</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Load existing data from localStorage
+        document.getElementById('name').value = localStorage.getItem('profileName') || '';
+        document.getElementById('email').value = localStorage.getItem('profileEmail') || '';
+        document.getElementById('phone').value = localStorage.getItem('profilePhone') || '';
+        document.getElementById('address').value = localStorage.getItem('profileAddress') || '';
+        document.getElementById('birthday').value = localStorage.getItem('profileBirthday') || '';
+        document.getElementById('occupation').value = localStorage.getItem('profileOccupation') || '';
+
+        // Profile Picture Upload
+        document.getElementById('profilePicInput').addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    localStorage.setItem('profilePicture', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Save form data to localStorage
+        document.getElementById('editProfileForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            
+            localStorage.setItem('profileName', document.getElementById('name').value);
+            localStorage.setItem('profileEmail', document.getElementById('email').value);
+            localStorage.setItem('profilePhone', document.getElementById('phone').value);
+            localStorage.setItem('profileAddress', document.getElementById('address').value);
+            localStorage.setItem('profileBirthday', document.getElementById('birthday').value);
+            localStorage.setItem('profileOccupation', document.getElementById('occupation').value);
+            
+            alert('Profile updated successfully!');
+            window.location.href = '/profile';
+        });
+    </script>
+</body>
+</html>

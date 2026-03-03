@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat History - AI Chatbot</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; color: #333; line-height: 1.6; }
+        header { text-align: center; margin-top: 20px; }
+        header h1 { font-size: 2.5rem; color: #333; }
+        header p { font-size: 1.1rem; color: #555; }
+        main { padding: 20px; text-align: center; }
+        .chat-history { max-width: 800px; margin: 0 auto; background-color: #fff; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); padding: 20px; }
+        .chat-section { border-bottom: 1px solid #ddd; padding-bottom: 20px; margin-bottom: 20px; }
+        .chat-section:last-child { border-bottom: none; }
+        h2 { font-size: 1.8rem; margin-bottom: 10px; color: #333; }
+        .messages p { margin: 10px 0; font-size: 1rem; }
+        strong { color: #007BFF; }
+        .back-button { 
+            display: inline-block; 
+            margin-top: 20px; 
+            padding: 10px 20px; 
+            font-size: 1rem; 
+            color: white; 
+            background-color: #007BFF; 
+            text-decoration: none; 
+            border-radius: 5px; 
+            transition: background 0.3s;
+        }
+        .back-button:hover { background-color: #0056b3; }
+        footer { text-align: center; padding: 10px; background-color: #333; color: #fff; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Chat History</h1>
+        <p>Browse through past conversations with the AI chatbot.</p>
+    </header>
+    <main>
+        <section class="chat-history">
+            {% for session in chat_sessions %}
+            <div class="chat-section">
+                <h2>Chat - {{ loop.index }}</h2>
+                <div class="messages">
+                    <p><strong>User:</strong> {{ session.user }}</p>
+                    <p><strong>AI:</strong> {{ session.bot }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+        <a href="/dashboard" class="back-button">Back to Dashboard</a>
+    </main>
+    <footer>
+        <p>&copy; 2024 AI Chatbot. All rights reserved.</p>
+    </footer>
+</body>
+</html>

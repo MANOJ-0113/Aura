@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        .profile-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .profile-picture {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 4px solid #6e8efb;
+            object-fit: cover;
+        }
+
+        .profile-container h2 {
+            font-size: 24px;
+            margin: 10px 0;
+            color: #555;
+        }
+
+        .profile-container p {
+            font-size: 16px;
+            color: #777;
+            margin: 5px 0;
+        }
+
+        .profile-actions {
+            margin-top: 20px;
+        }
+
+        .profile-actions a {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .profile-actions a:hover {
+            background: linear-gradient(135deg, #5d7aed, #965ecf);
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <img src="/static/profile.jpg" alt="User Profile Picture" class="profile-picture" id="profilePic">
+        <h2 id="profileName">Tejas</h2>
+        <p id="profileEmail">Email: tejas@example.com</p>
+        <p id="profilePhone">Phone: +1234567890</p>
+        <p id="profileAddress">Address: 123 Main St, City, Country</p>
+        <p id="profileBirthday">Birthday: 01/01/2000</p>
+        <p id="profileOccupation">Occupation: Software Engineer</p>
+
+        <div class="profile-actions">
+            <a href="/editprofile">Edit Profile</a>
+            <a href="/history">View History</a>
+            <a href="/settings">Settings</a>
+            <a href="/dashboard">Back to Dashboard</a> 
+        </div>
+    </div>
+
+    <script>
+        // Load profile data from localStorage
+        const profileData = {
+            name: localStorage.getItem('profileName') || 'Tejas',
+            email: localStorage.getItem('profileEmail') || 'tejas@example.com',
+            phone: localStorage.getItem('profilePhone') || '+1234567890',
+            address: localStorage.getItem('profileAddress') || '123 Main St, City, Country',
+            birthday: localStorage.getItem('profileBirthday') || '01/01/2000',
+            occupation: localStorage.getItem('profileOccupation') || 'Software Engineer',
+            picture: localStorage.getItem('profilePicture') || '/static/profile.jpg'
+        };
+
+        document.getElementById('profileName').textContent = profileData.name;
+        document.getElementById('profileEmail').textContent = `Email: ${profileData.email}`;
+        document.getElementById('profilePhone').textContent = `Phone: ${profileData.phone}`;
+        document.getElementById('profileAddress').textContent = `Address: ${profileData.address}`;
+        document.getElementById('profileBirthday').textContent = `Birthday: ${profileData.birthday}`;
+        document.getElementById('profileOccupation').textContent = `Occupation: ${profileData.occupation}`;
+        document.getElementById('profilePic').src = profileData.picture;
+    </script>
+</body>
+</html>
